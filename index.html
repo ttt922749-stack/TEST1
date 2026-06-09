@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechForLiving — Technology That Works For You</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0f0f13;
+            --surface: #1a1a24;
+            --surface2: #222233;
+            --border: #2a2a3a;
+            --text: #e2e2ec;
+            --text-muted: #8888a0;
+            --accent: #6c5ce7;
+            --accent-glow: #a29bfe;
+            --green: #00cec9;
+            --coral: #fd79a8;
+            --gold: #fdcb6e;
+            --radius: 12px;
+            --max-w: 1200px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--accent-glow); text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== Nav ===== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(15,15,19,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 24px; height: 64px;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-glow), var(--green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); font-weight: 500; font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+        /* ===== Sections ===== */
+        .section { padding: 100px 24px; }
+        .section-inner { max-width: var(--max-w); margin: 0 auto; }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -40%; left: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(108,92,231,0.15), transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; right: -15%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0,206,201,0.12), transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 680px; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 100px;
+            background: var(--surface2); color: var(--accent-glow);
+            font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-weight: 800; line-height: 1.15; margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-glow), var(--green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem; color: var(--text-muted); max-width: 520px;
+            margin-bottom: 36px;
+        }
+        .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; border-radius: var(--radius);
+            font-weight: 600; font-size: 0.95rem; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s; border: none;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary {
+            background: var(--accent); color: #fff;
+            box-shadow: 0 4px 24px rgba(108,92,231,0.4);
+        }
+        .btn-primary:hover { box-shadow: 0 6px 32px rgba(108,92,231,0.55); }
+        .btn-outline {
+            background: transparent; color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--accent-glow); }
+
+        /* ===== Section Header ===== */
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header h2 {
+            font-size: 2.2rem; font-weight: 700; margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+        .section-header p { color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+
+        /* ===== Stats ===== */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .stat-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px 24px; text-align: center;
+        }
+        .stat-card .num {
+            font-size: 2.4rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-glow), var(--coral));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-card .label { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+
+        /* ===== Feature Cards ===== */
+        #features { background: var(--surface); }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .feature-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 36px 28px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent); transform: translateY(-6px);
+        }
+        .feature-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 20px;
+        }
+        .feature-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .feature-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+        .icon-purple { background: rgba(108,92,231,0.18); color: var(--accent-glow); }
+        .icon-teal  { background: rgba(0,206,201,0.18); color: var(--green); }
+        .icon-coral  { background: rgba(253,121,168,0.18); color: var(--coral); }
+        .icon-gold  { background: rgba(253,203,110,0.18); color: var(--gold); }
+
+        /* ===== Products / Categories ===== */
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .product-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden;
+            display: flex; transition: border-color 0.3s;
+        }
+        .product-card:hover { border-color: var(--accent); }
+        .product-img {
+            width: 180px; min-height: 200px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem;
+        }
+        .product-img.smart-home { background: linear-gradient(135deg, #1a1a3e, #2d1b69); }
+        .product-img.wearables { background: linear-gradient(135deg, #1a2e2e, #1b6950); }
+        .product-img.health { background: linear-gradient(135deg, #2e1a2e, #691b4a); }
+        .product-img.energy { background: linear-gradient(135deg, #2e2a1a, #695b1b); }
+        .product-info { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 6px; }
+        .product-info p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+        .product-tag {
+            display: inline-block; padding: 4px 12px; border-radius: 100px;
+            font-size: 0.78rem; font-weight: 600;
+        }
+        .tag-purple { background: rgba(108,92,231,0.2); color: var(--accent-glow); }
+        .tag-teal  { background: rgba(0,206,201,0.2); color: var(--green); }
+        .tag-coral  { background: rgba(253,121,168,0.2); color: var(--coral); }
+        .tag-gold  { background: rgba(253,203,110,0.2); color: var(--gold); }
+
+        /* ===== CTA ===== */
+        #about {
+            background: radial-gradient(ellipse at center, rgba(108,92,231,0.08), transparent 60%);
+        }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .about-text h2 { font-size: 2rem; margin-bottom: 16px; }
+        .about-text p { color: var(--text-muted); margin-bottom: 20px; }
+        .about-visual {
+            display: flex; align-items: center; justify-content: center;
+        }
+        .glow-circle {
+            width: 240px; height: 240px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(108,92,231,0.25), transparent 70%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* ===== Testimonials ===== */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px;
+        }
+        .testimonial p { font-style: italic; color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px; }
+        .testimonial .author { display: flex; align-items: center; gap: 12px; }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem;
+        }
+        .av1 { background: linear-gradient(135deg, var(--accent), var(--accent-glow)); }
+        .av2 { background: linear-gradient(135deg, var(--green), #55efc4); }
+        .av3 { background: linear-gradient(135deg, var(--coral), var(--gold)); }
+        .author strong { font-size: 0.9rem; }
+        .author span { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* ===== Contact ===== */
+        #contact { background: var(--surface); }
+        .contact-form {
+            max-width: 600px; margin: 0 auto;
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 40px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 16px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; color: var(--text); font-size: 0.95rem;
+            font-family: inherit; transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ===== Footer ===== */
+        .footer {
+            border-top: 1px solid var(--border); padding: 32px 24px; text-align: center;
+            color: var(--text-muted); font-size: 0.85rem;
+        }
+        .footer a { color: var(--accent-glow); }
+
+        /* ===== Animations ===== */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== Counter Animation ===== */
+        .count-up { transition: all 0.6s ease; }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed; bottom: 32px; right: 32px; z-index: 200;
+            background: var(--green); color: var(--bg); padding: 14px 24px;
+            border-radius: var(--radius); font-weight: 600;
+            transform: translateY(120px); opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 860px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: absolute;
+                top: 64px; left: 0; right: 0; background: var(--surface);
+                border-bottom: 1px solid var(--border); padding: 16px 24px; gap: 16px;
+            }
+            .nav-toggle { display: block; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card { flex-direction: column; }
+            .product-img { width: 100%; min-height: 140px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">⚡ TechForLiving</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero section">
+        <div class="section-inner">
+            <div class="hero-content reveal">
+                <div class="hero-badge">🚀  The Future of Everyday Life</div>
+                <h1>Technology that <span>works for you</span> — not the other way around</h1>
+                <p>
+                    We curate and build intelligent solutions for your home, health, and
+                    productivity. Smart living shouldn't be complicated — it should just work.
+                </p>
+                <div class="btn-group">
+                    <a href="#products" class="btn btn-primary">Explore Solutions</a>
+                    <a href="#features" class="btn btn-outline">Learn More ↓</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="section" style="padding-top:0;">
+        <div class="section-inner">
+            <div class="stats-grid reveal">
+                <div class="stat-card">
+                    <div class="num count-up" data-target="150">0</div>
+                    <div class="label">Smart Devices Integrated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num count-up" data-target="48">0</div>
+                    <div class="label">Countries Reached</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num count-up" data-target="99.9">0</div>
+                    <div class="label">% Uptime Guarantee</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num count-up" data-target="25000">0</div>
+                    <div class="label">Happy Users</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="section">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <h2>Designed for Real Life</h2>
+                <p>Technology should adapt to your rhythm — not demand your attention.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-purple">🏠</div>
+                    <h3>Smart Home Hub</h3>
+                    <p>Unify lights, locks, climate, and cameras into one intelligent dashboard that learns your routines.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-teal">❤️</div>
+                    <h3>Health Monitoring</h3>
+                    <p>Wearables and in-home sensors that track vitals, sleep quality, and activity — with actionable insights.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-coral">⚡</div>
+                    <h3>Energy Optimizer</h3>
+                    <p>AI-driven energy management that cuts your bills by up to 30% while reducing your carbon footprint.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-gold">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>End-to-end encrypted data. Your home data stays on your devices — never sold, never shared.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-purple">🤖</div>
+                    <h3>AI Assistant</h3>
+                    <p>A voice and chat assistant that controls your devices, answers questions, and automates daily tasks.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon icon-teal">📱</div>
+                    <h3>One App, Everything</h3>
+                    <p>Manage all your tech from a single, beautifully designed app — iOS, Android, and Web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section id="products" class="section">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <h2>Solutions for Every Corner of Life</h2>
+                <p>Explore our curated technology categories.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card reveal">
+                    <div class="product-img smart-home">🏠</div>
+                    <div class="product-info">
+                        <span class="product-tag tag-purple">Most Popular</span>
+                        <h3>Smart Home Suite</h3>
+                        <p>Intelligent lighting, security, climate, and entertainment — all working together seamlessly.</p>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-img wearables">⌚</div>
+                    <div class="product-info">
+                        <span class="product-tag tag-teal">New</span>
+                        <h3>Wearable Tech</h3>
+                        <p>Next-gen smartwatches and rings that track health, payments, and notifications discreetly.</p>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-img health">💊</div>
+                    <div class="product-info">
+                        <span class="product-tag tag-coral">Essential</span>
+                        <h3>Digital Health</h3>
+                        <p>Telemedicine kits, medication reminders, and emergency alert systems for peace of mind.</p>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="product-img energy">🌱</div>
+                    <div class="product-info">
+                        <span class="product-tag tag-gold">Sustainable</span>
+                        <h3>Green Energy Tech</h3>
+                        <p>Solar optimizers, smart thermostats, and consumption trackers for a sustainable lifestyle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== About / CTA ===== -->
+    <section id="about" class="section">
+        <div class="section-inner">
+            <div class="about-grid reveal">
+                <div class="about-text">
+                    <h2>We believe technology should be invisible</h2>
+                    <p>
+                        TechForLiving was founded on a simple idea: the best technology is the kind
+                        you don't have to think about. It anticipates your needs, simplifies your
+                        routines, and gives you back your time.
+                    </p>
+                    <p>
+                        Our team of engineers, designers, and researchers work at the intersection
+                        of AI, IoT, and human-centered design to create products that feel like magic
+                        — but are grounded in real-world practicality.
+                    </p>
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                </div>
+                <div class="about-visual">
+                    <div class="glow-circle">💡</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="section" style="padding-top:0;">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <h2>What Our Users Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial reveal">
+                    <p>"The smart home hub literally changed how our family lives. Everything just works — lights dim at sunset, thermostat adjusts when we leave. It's brilliant."</p>
+                    <div class="author">
+                        <div class="avatar av1">SJ</div>
+                        <div><strong>Sarah Johnson</strong><br><span>Homeowner, Austin TX</span></div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>"I was skeptical about health wearables, but the sleep tracking alone was worth it. I've improved my sleep quality by 40% in two months."</p>
+                    <div class="author">
+                        <div class="avatar av2">MC</div>
+                        <div><strong>Michael Chen</strong><br><span>Software Engineer</span></div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>"Energy bills down 28% in the first quarter. The optimizer found vampire devices I didn't even know about. Paid for itself in 4 months."</p>
+                    <div class="author">
+                        <div class="avatar av3">ER</div>
+                        <div><strong>Elena Rodriguez</strong><br><span>Small Business Owner</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <h2>Let's Build the Future Together</h2>
+                <p>Have questions or want a demo? Drop us a message.</p>
+            </div>
+            <form class="contact-form reveal" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="interest">I'm interested in</label>
+                    <select id="interest">
+                        <option value="">Select a category</option>
+                        <option value="smart-home">Smart Home</option>
+                        <option value="wearables">Wearables</option>
+                        <option value="health">Digital Health</option>
+                        <option value="energy">Green Energy</option>
+                        <option value="other">Something Else</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell us what you're looking for..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                    Send Message ✉️
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <p>© 2025 <a href="#">TechForLiving</a>. Built with ❤️ for a smarter world.</p>
+    </footer>
+
+    <!-- ===== Toast Notification ===== -->
+    <div class="toast" id="toast">✅ Message sent! We'll get back to you soon.</div>
+
+    <!-- ===== Scripts ===== -->
+    <script>
+        // --- Mobile Nav Toggle ---
+        const toggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // --- Scroll Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Counter Animation ---
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseFloat(el.dataset.target);
+                    const isFloat = target % 1 !== 0;
+                    const duration = 1800;
+                    const start = performance.now();
+
+                    function tick(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // ease-out
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = target * eased;
+                        el.textContent = isFloat
+                            ? current.toFixed(1)
+                            : Math.floor(current).toLocaleString();
+                        if (progress < 1) requestAnimationFrame(tick);
+                        else el.textContent = isFloat ? target.toFixed(1) : target.toLocaleString();
+                    }
+                    requestAnimationFrame(tick);
+                    countObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+        // --- Contact Form ---
+        const form = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show toast
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
